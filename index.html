@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morse code translator</title>
+    <link rel="stylesheet" href="./scss/style.css" />
+    <script src="./script.js" defer></script>
+    <script src="./translator.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="header">Morse Code Translator</h1>
+      <p class="important">For text :</p>
+      <p class="description">
+        Use letters only (a-z or A-Z), no numbers or symbols
+      </p>
+      <p class="important">For morse code:</p>
+      <p class="description">
+        Use only symbols . and -. Use white space between letters and / between
+        words
+      </p>
+      <textarea
+        id="inputText"
+        placeholder="Enter text to translate..."
+      ></textarea>
+      <button class="button" id="translateButton">TRANSLATE</button>
+      <h2 class="header">Translated:</h2>
+      <p class="important" id="status"></p>
+      <textarea
+        id="outputText"
+        readonly
+        placeholder="Translated text..."
+      ></textarea>
+    </div>
+  </body>
+</html>

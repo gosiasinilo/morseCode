@@ -1,9 +1,9 @@
-import { dataLettersLetters, translate } from "./translator.js";
+import { dataLetters, translate, recognise } from "./translator.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
-  const response = await fetch("./letters.json");
+  const response = await fetch("./assets/letters.json");
   const data = await response.json();
-  setLetters(data);
+ dataLetters(data);
 
 
 const $input = document.getElementById('inputText');

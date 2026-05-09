@@ -39,13 +39,17 @@ function morseToText(morse) {
   const reverseLetters = Object.fromEntries(
     Object.entries(letters).map(([key, value]) => [value, key])
   );
- 
-  return morse.split(' ').map(code => {
-    if (code === '/') {
-      return ' ';
-    }
-    return reverseLetters[code] || ' ';
-  }).join('');
+
+  // Support two formats:
+  // 1. Space between letters, " / " for word break: "... --- ... / ... --- ..."
+  // 2. Slash between letters, "//" for word break: ".../---/...//.../---/..."
+  const words = morse.trim().split(/ \/ |\/\//);
+
+  return words.map(word => {
+    return word.split(/[\s\/]+/).filter(Boolean).map(code => {
+      return reverseLetters[code] || '?';
+    }).join('');
+  }).join(' ');
 }
 
 export { dataLetters, recognise, textToMorse, morseToText, translate };
